@@ -1,18 +1,43 @@
 package tests;
 
-import base.BaseTest;
-import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.AlertPage;
+import pages.FormPage;
+import pages.WidgetPage;
+import pages.FramePage;
+import pages.WebTablePage;
 
-public class LaunchTest extends BaseTest {
+public class LaunchTest extends TestBase {
 
     @Test
-    public void verifyTitle() {
+    public void runAllModules() {
 
-        String title = driver.getTitle();
+        // ALERTS
+        AlertPage alertPage = new AlertPage(driver);
+        alertPage.open();
+        alertPage.simpleAlert();
+        alertPage.confirmAlertAccept();
+        alertPage.promptAlert("Hello");
 
-        System.out.println(title);
+        // FORM
+        FormPage formPage = new FormPage(driver);
+        formPage.openPracticeForm();
+        formPage.fillForm("Sri", "Ramana", "test@mail.com", "9876543210");
 
-        Assert.assertFalse(title.isEmpty());
+        // WIDGET
+        WidgetPage widgetPage = new WidgetPage(driver);
+        widgetPage.open();
+        widgetPage.selectDate();
+        widgetPage.moveSlider();
+
+        // FRAME
+        FramePage framePage = new FramePage(driver);
+        framePage.open();
+        framePage.getFrameText();
+
+        // WEBTABLE
+        WebTablePage tablePage = new WebTablePage(driver);
+        tablePage.open();
+        tablePage.addRecord("Sri", "Ramana", "test@mail.com", "25", "50000", "QA");
     }
 }
