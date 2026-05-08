@@ -7,13 +7,49 @@ import pages.WebTablePage;
 public class WebTableTest extends TestBase {
 
     @Test
-    public void testWebTable() {
+    public void testAddSearchDeleteRecord() {
 
-        WebTablePage table = new WebTablePage(driver);
+        WebTablePage tablePage = new WebTablePage(driver);
 
-        table.open();
-        table.addRecord("Sri", "Ramana", "test@mail.com", "25", "50000", "QA");
+        tablePage.open();
 
-        Assert.assertTrue(table.isRecordPresent("Sri"));
+        tablePage.addRecord(
+                "Sri",
+                "Ramana",
+                "sri@test.com",
+                "22",
+                "50000",
+                "QA"
+        );
+
+        Assert.assertTrue(
+                tablePage.isRecordPresent("Sri")
+        );
+
+        tablePage.searchRecord("Sri");
+
+        Assert.assertTrue(
+                tablePage.isRecordPresent("Sri")
+        );
+
+        tablePage.deleteRecord();
+
+        Assert.assertTrue(
+                tablePage.isRecordDeleted("Sri")
+        );
+    }
+
+    @Test
+    public void testSearchBoxDisplayed() {
+
+        WebTablePage tablePage = new WebTablePage(driver);
+
+        tablePage.open();
+
+        Assert.assertTrue(
+                driver.findElement(
+                        org.openqa.selenium.By.id("searchBox")
+                ).isDisplayed()
+        );
     }
 }

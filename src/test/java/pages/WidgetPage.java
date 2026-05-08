@@ -1,45 +1,95 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 
-public class WidgetPage extends BasePage {
+public class WidgetPage {
 
-    public WidgetPage(org.openqa.selenium.WebDriver driver) {
-        super(driver);
-    }
+    WebDriver driver;
 
-    public void open() {
-        driver.get("https://demoqa.com/widgets");
+    public WidgetPage(WebDriver driver) {
+        this.driver = driver;
     }
 
     // DATE PICKER
-    public void selectDate() {
 
-        click(By.xpath("//span[text()='Date Picker']"));
-        click(By.id("datePickerMonthYearInput"));
+    public void openDatePicker() {
 
-        click(By.xpath("//div[contains(@class,'react-datepicker__day--015') " +
-                "and not(contains(@class,'outside-month'))]"));
+        driver.get("https://demoqa.com/date-picker");
+    }
+
+    public void selectDate(String date) {
+
+        WebElement dateBox =
+                driver.findElement(
+                        By.id("datePickerMonthYearInput")
+                );
+
+        dateBox.sendKeys(Keys.CONTROL + "a");
+
+        dateBox.sendKeys(date);
+
+        dateBox.sendKeys(Keys.ENTER);
+    }
+
+    public String getDateValue() {
+
+        return driver.findElement(
+                By.id("datePickerMonthYearInput")
+        ).getAttribute("value");
     }
 
     // SLIDER
+
+    public void openSlider() {
+
+        driver.get("https://demoqa.com/slider");
+    }
+
     public void moveSlider() {
 
-        click(By.xpath("//span[text()='Slider']"));
-
-        WebElement slider = driver.findElement(By.cssSelector("input[type='range']"));
+        WebElement slider =
+                driver.findElement(
+                        By.xpath("//input[@type='range']")
+                );
 
         Actions actions = new Actions(driver);
-        actions.clickAndHold(slider)
-                .moveByOffset(60, 0)
-                .release()
-                .perform();
+
+        actions.dragAndDropBy(slider, 50, 0).perform();
+    }
+
+    public String getSliderValue() {
+
+        return driver.findElement(
+                By.id("sliderValue")
+        ).getAttribute("value");
     }
 
     // ACCORDION
+
     public void openAccordion() {
-        click(By.id("section1Heading"));
+
+        driver.get("https://demoqa.com/accordian");
+    }
+
+    public void clickAccordion() {
+
+        WebElement accordion =
+                driver.findElement(
+                        By.id("section1Heading")
+                );
+
+        ((JavascriptExecutor) driver)
+                .executeScript(
+                        "arguments[0].click();",
+                        accordion
+                );
+    }
+
+    public boolean isAccordionVisible() {
+
+        return driver.findElement(
+                By.id("section1Content")
+        ).isDisplayed();
     }
 }

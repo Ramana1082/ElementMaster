@@ -1,11 +1,11 @@
 package listeners;
 
-import base.BaseTest;
 import com.aventstack.extentreports.*;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 import utils.ExtentManager;
 import utils.ScreenshotUtil;
+import org.openqa.selenium.WebDriver;
 
 public class TestListener implements ITestListener {
 
@@ -25,32 +25,39 @@ public class TestListener implements ITestListener {
     @Override
     public void onTestFailure(ITestResult result) {
 
-        Object testClass = result.getInstance();
-        BaseTest base = (BaseTest) testClass;
+        test.log(Status.FAIL, result.getThrowable());
 
         String testName = result.getName();
 
-        test.log(Status.FAIL, result.getThrowable());
+        try {
+            Object testInstance = result.getInstance();
 
-        if (base.driver != null) {
+            // SAFE WAY: try to get driver using reflection
+            WebDriver driver = (WebDriver) testInstance
+                    .getClass()
+                    .getSuperclass()
+                    .getDeclaredField("driver")
+                    .get(testInstance);
 
-            ScreenshotUtil.takeScreenshot(base.driver, testName);
+            if (driver != null) {
 
-            String path = "screenshots/" + testName + ".png";
+                ScreenshotUtil.takeScreenshot(driver, testName);
 
-            try {
+                String path = "screenshots/" + testName + ".png";
+
                 test.addScreenCaptureFromPath(path);
-            } catch (Exception e) {
-                e.printStackTrace();
+
+                System.out.println("📸 Screenshot saved: " + path);
             }
 
-            System.out.println(" Screenshot saved: " + path);
+        } catch (Exception e) {
+            System.out.println("⚠️ Screenshot failed: " + e.getMessage());
         }
     }
 
     @Override
     public void onFinish(org.testng.ITestContext context) {
         extent.flush();
-        System.out.println(" Extent Report Generated Successfully!");
+        System.out.println("✅ Extent Report Generated Successfully!");
     }
 }

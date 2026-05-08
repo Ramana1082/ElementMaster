@@ -15,21 +15,38 @@ public class LaunchTest extends TestBase {
         // ALERTS
         AlertPage alertPage = new AlertPage(driver);
         alertPage.open();
-        alertPage.simpleAlert();
-        alertPage.confirmAlertAccept();
-        alertPage.promptAlert("Hello");
+        alertPage.clickSimpleAlert();
+        driver.switchTo().alert().accept();
 
+        alertPage.clickConfirmAlert();
+        driver.switchTo().alert().dismiss();
+
+        alertPage.clickPromptAlert();
+        driver.switchTo().alert().sendKeys("Hello");
+        driver.switchTo().alert().accept();
         // FORM
         FormPage formPage = new FormPage(driver);
-        formPage.openPracticeForm();
-        formPage.fillForm("Sri", "Ramana", "test@mail.com", "9876543210");
+
+        formPage.open();
+
+        formPage.fillForm(
+                "Sri",
+                "Ramana",
+                "test@mail.com",
+                "9876543210"
+        );
 
         // WIDGET
         WidgetPage widgetPage = new WidgetPage(driver);
-        widgetPage.open();
-        widgetPage.selectDate();
+
+        widgetPage.openDatePicker();
+        widgetPage.selectDate("05/08/2026");
+
+        widgetPage.openSlider();
         widgetPage.moveSlider();
 
+        widgetPage.openAccordion();
+        widgetPage.clickAccordion();
         // FRAME
         FramePage framePage = new FramePage(driver);
         framePage.open();
@@ -38,6 +55,14 @@ public class LaunchTest extends TestBase {
         // WEBTABLE
         WebTablePage tablePage = new WebTablePage(driver);
         tablePage.open();
-        tablePage.addRecord("Sri", "Ramana", "test@mail.com", "25", "50000", "QA");
+
+        tablePage.addRecord(
+                "Sri",
+                "Ramana",
+                "test@mail.com",
+                "25",
+                "50000",
+                "QA"
+        );
     }
 }

@@ -1,18 +1,52 @@
 package tests;
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.WidgetPage;
 
 public class WidgetTest extends TestBase {
 
     @Test
-    public void testWidgets() {
+    public void testDatePicker() {
 
-        WidgetPage widget = new WidgetPage(driver);
+        WidgetPage widgetPage = new WidgetPage(driver);
 
-        widget.open();
-        widget.selectDate();
-        widget.moveSlider();
-        widget.openAccordion();
+        widgetPage.openDatePicker();
+
+        widgetPage.selectDate("05/08/2026");
+
+        Assert.assertTrue(
+                widgetPage.getDateValue().contains("05/08/2026")
+        );
+    }
+
+    @Test
+    public void testSlider() {
+
+        WidgetPage widgetPage = new WidgetPage(driver);
+
+        widgetPage.openSlider();
+
+        widgetPage.moveSlider();
+
+        int value = Integer.parseInt(
+                widgetPage.getSliderValue()
+        );
+
+        Assert.assertTrue(value > 25);
+    }
+
+    @Test
+    public void testAccordion() {
+
+        WidgetPage widgetPage = new WidgetPage(driver);
+
+        widgetPage.openAccordion();
+
+        widgetPage.clickAccordion();
+
+        Assert.assertTrue(
+                widgetPage.isAccordionVisible()
+        );
     }
 }

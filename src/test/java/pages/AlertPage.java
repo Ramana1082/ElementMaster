@@ -3,39 +3,35 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class AlertPage extends BasePage {
+public class AlertPage {
+
+    WebDriver driver;
 
     public AlertPage(WebDriver driver) {
-        super(driver);
+        this.driver = driver;
     }
 
     public void open() {
         driver.get("https://demoqa.com/alerts");
     }
 
-    public void simpleAlert() {
-        click(By.id("alertButton"));
-        driver.switchTo().alert().accept();
+    public void clickSimpleAlert() {
+        driver.findElement(By.id("alertButton")).click();
     }
 
-    public void timerAlert() {
-        click(By.id("timerAlertButton"));
-        wait.until(d -> driver.switchTo().alert()).accept();
+    public void clickConfirmAlert() {
+        driver.findElement(By.id("confirmButton")).click();
     }
 
-    public void confirmAlertAccept() {
-        click(By.id("confirmButton"));
-        driver.switchTo().alert().accept();
+    public void clickPromptAlert() {
+        driver.findElement(By.id("promtButton")).click();
     }
 
-    public void confirmAlertDismiss() {
-        click(By.id("confirmButton"));
-        driver.switchTo().alert().dismiss();
+    public String getConfirmResult() {
+        return driver.findElement(By.id("confirmResult")).getText();
     }
 
-    public void promptAlert(String text) {
-        click(By.id("promtButton"));
-        driver.switchTo().alert().sendKeys(text);
-        driver.switchTo().alert().accept();
+    public String getPromptResult() {
+        return driver.findElement(By.id("promptResult")).getText();
     }
 }

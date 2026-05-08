@@ -6,7 +6,7 @@ import java.util.Properties;
 
 public class ConfigReader {
 
-    Properties prop;
+    static  Properties prop;
 
     public ConfigReader() {
 
@@ -25,11 +25,11 @@ public class ConfigReader {
         }
     }
 
-    public String getBrowser() {
+    public static String getBrowser() {
         return prop.getProperty("browser");
     }
 
-    public String getBaseUrl() {
+    public static String getBaseUrl() {
         return prop.getProperty("baseUrl");
     }
 
